@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego de Pupiletras</title>
+    <style>
+        body { font-family: sans-serif; }
+        table { border-collapse: collapse; margin-top: 20px; margin-bottom: 20px; }
+        th, td { border: 1px solid black; width: 25px; height: 25px; text-align: center; }
+        .header-coord { background-color: #f2f2f2; font-weight: bold; }
+        .corner { border: none; background-color: transparent; }
+    </style>
+</head>
+<body>
+
+<h1>Encuentre todas las palabras</h1>
+<form method="POST" th:action="@{/buscar}">
+    <label>Coordenadas de las palabras a encontrar (fila,columna): </label><br/><br/>
+    <input type="text" name="primeraCoordenada" placeholder="inicio" required/>
+    <span> - </span>
+    <input type="text" name="segundaCoordenada" placeholder="fin" required/>
+    <br/><br/>
+    <input type="submit" value="Buscar">
+</form>
+
+
+<table th:if="${tablero != null}">
+    <tr>
+        <th class="corner"></th>
+        <th class="header-coord" th:each="i : ${#numbers.sequence(1, tablero[0].length)}" th:text="${i}"></th>
+    </tr>
+
+    <tr th:each="fila, rowStat : ${tablero}">
+        <th class="header-coord" th:text="${rowStat.index + 1}"></th>
+
+        <td th:each="celda : ${fila}"
+            th:text="${celda.getLetra()}"
+            th:style="${palabrasEncontradasSet != null and celda.getPalabra() != null and palabrasEncontradasSet.contains(celda.getPalabra()) ? 'background-color: #88E788;' : ''}">
+        </td>
+    </tr>
+</table>
+
+<h3 th:if="${msg}" th:text="${msg}" style="color: green;"></h3>
+<h3 th:if="${msg_error}" th:text="${msg_error}" style="color: red;"></h3>
+<h2 th:if="${msg_final}" th:text="${msg_final}" style="color: blue;"></h2>
+
+
+</body>
+</html>

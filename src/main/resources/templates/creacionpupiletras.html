@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Pupiletras</title>
+</head>
+<body>
+
+<h1>STF GAMES: Pupiletras</h1>
+
+<form method="POST" action="/crear">
+    <label>Número de filas: </label>
+    <input type="text" name="ejeX" required /><br /><br />
+
+    <label>Número de columnas: </label>
+    <input type="text" name="ejeY" required /><br /><br />
+
+    <label>Palabras a encontrar (separadas por espacio): </label>
+    <input type="text" name="palabras" required /><br /><br />
+
+    <input type="submit" value="Iniciar Juego">
+</form>
+
+</body>
+</html>
